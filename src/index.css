@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Exo 2", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian-950: #060608;
+  --color-obsidian-900: #0b0b0f;
+  --color-obsidian-850: #111116;
+  --color-obsidian-800: #18181f;
+  --color-crimson-core: #ff2e4c;
+  --color-crimson-deep: #be123c;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #060608;
+  color: #f4f4f5;
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Exo 2", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(225, 29, 72, 0.45);
+}
+
+/* ULTRON Animated V3 Background Grid & Waves */
+.ultron-bg-grid {
+  background-image: linear-gradient(to right, rgba(255, 46, 76, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 46, 76, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes ultronWavePulse {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.03);
+  }
+}
+
+.ultron-ambient-wave {
+  animation: ultronWavePulse 8s ease-in-out infinite;
+}
+
+/* ULTRON V3 Neon Glowing Buttons & Panels */
+.ultron-neon-panel {
+  background: rgba(11, 11, 15, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  box-shadow: 0 0 25px rgba(225, 29, 72, 0.12), inset 0 0 15px rgba(225, 29, 72, 0.05);
+  transition: all 0.25s ease;
+}
+
+.ultron-neon-panel:hover {
+  border-color: rgba(255, 46, 76, 0.65);
+  box-shadow: 0 0 35px rgba(225, 29, 72, 0.22), inset 0 0 20px rgba(225, 29, 72, 0.08);
+}
+
+.ultron-neon-btn {
+  position: relative;
+  border: 1px solid rgba(225, 29, 72, 0.45);
+  background: rgba(225, 29, 72, 0.12);
+  color: #fff;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.ultron-neon-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ultron-neon-btn:hover {
+  border-color: rgba(255, 46, 76, 0.9);
+  background: rgba(225, 29, 72, 0.26);
+  box-shadow: 0 0 20px rgba(225, 29, 72, 0.45);
+  transform: translateY(-1px);
+}
+
+.ultron-neon-btn:active::after {
+  opacity: 1;
+  transition: 0s;
+}
+
+.ultron-neon-btn-active {
+  border-color: #ff2e4c;
+  background: rgba(225, 29, 72, 0.38);
+  box-shadow: 0 0 25px rgba(225, 29, 72, 0.65);
+}
+
+@keyframes coreRotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes coreRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes coreBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-spin,
+  .motion-safe-pulse,
+  .ultron-ambient-wave {
+    animation: none !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MRX ULTRA X",
+  "description": "Автономный голосовой ИИ-ассистент в стиле Альтрона с потоковыми ответами, анализом изображений, режимом агента и резервным переключением между бесплатными моделями Gemini, Groq и OpenRouter.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
