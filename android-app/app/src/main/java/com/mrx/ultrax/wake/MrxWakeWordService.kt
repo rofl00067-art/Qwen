@@ -147,7 +147,7 @@ class MrxWakeWordService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
-        val stopIntent = Intent(this, MrxWakeWordService.class.java).apply {
+        val stopIntent = Intent(this, MrxWakeWordService::class.java).apply {
             action = ACTION_STOP
         }
         val stopPending = PendingIntent.getService(
