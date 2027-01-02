@@ -8,7 +8,7 @@ on:
       - '.github/workflows/android-apk.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -46,6 +46,7 @@ jobs:
           APK_PATH="android-app/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK_PATH"
           ls -lh "$APK_PATH"
+          sha256sum "$APK_PATH"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -53,3 +54,19 @@ jobs:
           name: MRX-ULTRA-X-debug-APK
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish debug APK pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK_PATH="android-app/app/build/outputs/apk/debug/app-debug.apk"
+          TAG="v1.1.0-debug"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_PATH" --clobber
+          else
+            gh release create "$TAG" "$APK_PATH" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "MRX ULTRA X v1.1.0 (debug APK)" \
+              --notes "Direct downloadable debug APK for MRX ULTRA X (com.mrx.ultrax, v1.1.0, minSdk 26, targetSdk 35)."
+          fi
